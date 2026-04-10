@@ -1,0 +1,41 @@
+{
+    "id": "test-echo",
+    "name": "Test Echo",
+    "category": "Dev Tools",
+    "description": "A dummy extension that echoes input back. Used to validate the extension pipeline.",
+    "requiresConfig": false,
+    "tools": [
+        {
+            "name": "echo",
+            "description": "Echoes the provided message back with a timestamp. Use this to verify the extension system is working.",
+            "script": "scripts/echo.sh",
+            "inputSchema": {
+                "id": "echoInput",
+                "fields": {
+                    "message": {
+                        "type": "text",
+                        "isRequired": true,
+                        "label": "Message",
+                        "hint": "The text to echo back"
+                    }
+                }
+            }
+        },
+        {
+            "name": "fail",
+            "description": "Always fails with an error. Use this to verify error handling in the extension pipeline.",
+            "script": "scripts/fail.sh",
+            "inputSchema": {
+                "id": "failInput",
+                "fields": {
+                    "reason": {
+                        "type": "text",
+                        "isRequired": false,
+                        "label": "Reason",
+                        "hint": "Custom error message (defaults to 'intentional failure')"
+                    }
+                }
+            }
+        }
+    ]
+}
